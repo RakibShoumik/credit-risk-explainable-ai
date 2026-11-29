@@ -1,0 +1,8 @@
+Test,Variable,Statistic,p-value,Effect size,Effect measure
+Chi-square,PAY_1,5366.0,< 0.001,0.423,Cramér's V
+Chi-square,EDUCATION,160.4,< 0.001,0.073,Cramér's V
+Chi-square,MARRIAGE,28.1,< 0.001,0.031,Cramér's V
+Chi-square,SEX,47.7,< 0.001,0.04,Cramér's V
+Mann-Whitney U,LIMIT_BAL,59257217.5,< 0.001,-0.236,Rank-biserial r
+Mann-Whitney U,AGE,78076624.5,0.373,0.007,Rank-biserial r
+Mann-Whitney U,PAYMENT_RATIO,65347587.5,< 0.001,-0.157,Rank-biserial r

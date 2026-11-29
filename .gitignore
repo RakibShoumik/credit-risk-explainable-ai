@@ -1,0 +1,14 @@
+# Data is downloaded by src/download_data.py (not stored in git)
+data/raw/*
+!data/raw/.gitkeep
+
+# Trained models are re-created by notebook 02
+models/
+
+# Notebook source files used to generate the .ipynb notebooks
+notebooks/*.py
+
+# Python and system files
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
