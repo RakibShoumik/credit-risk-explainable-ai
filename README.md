@@ -1,5 +1,7 @@
 # Credit Risk Prediction with Explainable AI
 
+[![tests](https://github.com/RakibShoumik/credit-risk-explainable-ai/actions/workflows/tests.yml/badge.svg)](https://github.com/RakibShoumik/credit-risk-explainable-ai/actions/workflows/tests.yml)
+
 > **Personal portfolio project** by Syed Rakibul Hasan, started November 2026.
 > It is not client work or paid work. It uses only a free, public dataset.
 > Code written with help from an AI coding assistant (Claude); every analysis step is explained in the notebooks.
@@ -45,6 +47,8 @@ Features: credit limit, education, marital status, age, repayment status for the
 | Modelling | Logistic regression, random forest and XGBoost; 80/20 stratified split; 5-fold cross-validation; class weighting for the 22% minority class | [02](notebooks/02_model_training_and_evaluation.ipynb) |
 | Evaluation | ROC AUC, precision-recall AUC, precision, recall, F1, confusion matrix, threshold trade-off, Brier score | [02](notebooks/02_model_training_and_evaluation.ipynb) |
 | Explainability | SHAP TreeExplainer: global importance, beeswarm, dependence plot, single-customer waterfalls; cross-check against logistic regression coefficients | [03](notebooks/03_explainability_shap.ipynb) |
+| Model-risk checks | Gini and KS, gains table, hyperparameter tuning, probability calibration, cost-based threshold, fairness check by sex and age, plain-language reason codes | [04](notebooks/04_model_risk_checks.ipynb) |
+| Testing | Unit tests for the cleaning and feature code, run automatically on GitHub for every change | [tests](tests/test_features.py) |
 
 **Fairness choice:** `SEX` is excluded from the model, because gender should not drive a lending decision.
 
@@ -100,12 +104,26 @@ a bank with a small collections team would use a higher one.
 5. **Accuracy vs. transparency.** XGBoost beats logistic regression by about 0.02 ROC AUC.
    SHAP makes it possible to use the stronger model and still explain every decision.
 
+### Is the model ready for a bank? (notebook 04)
+
+| Question a model-risk team would ask | Answer |
+|---|---|
+| Bank-standard metrics | XGBoost: **Gini 0.55, KS 0.42** |
+| Where is the risk? | The riskiest 10% of customers hold **32% of all defaulters** (3.1 times the average rate) |
+| Does tuning help? | A 30-setting randomised search added only **+0.005 ROC AUC**, so the simpler, already-explained model is kept |
+| Are the scores real probabilities? | Not at first (average 41% against a real 22%). After **isotonic calibration** the average is 22% and the Brier score improves from 0.178 to 0.135 |
+| Best threshold once mistakes are costed | If a missed defaulter costs 5 times a false alarm (an illustrative assumption), the best threshold is **0.16**, cutting the cost of mistakes by **25%** against 0.5 |
+| Is it fair? | **Equal recall for women and men** (63%). Good customers aged 50+ are wrongly flagged more often (25% against 19%), a point to monitor |
+| Can each decision be explained? | Yes: every customer gets their **top three reasons in plain words** (reason codes) |
+
+![Calibration before and after](figures/04_calibration.png)
+
+![Cost of mistakes at each threshold](figures/04_cost_threshold.png)
+
 ### Limitations
 
 - The data is from one bank in Taiwan in 2005, so the patterns may not transfer to other markets today.
-- Class weighting makes the predicted probabilities too high on average. They rank customers well,
-  but should be recalibrated before being used as real probabilities.
-- Hyperparameters use sensible values and were not tuned extensively.
+- The costs used to choose the threshold are illustrative; a bank would use its own loss figures.
 - SHAP explains what the **model** learned, not what **causes** default.
 - Removing `SEX` does not guarantee fairness; other features may still act as proxies.
 
@@ -124,8 +142,11 @@ pip install -r requirements.txt
 # 3. Download the dataset (about 5 MB) into data/raw/
 python src/download_data.py
 
-# 4. Open the notebooks and run them in order: 01 → 02 → 03
+# 4. Open the notebooks and run them in order: 01 → 02 → 03 → 04
 jupyter lab notebooks/
+
+# 5. Run the unit tests
+pytest
 ```
 
 ## 6. Project structure
@@ -137,8 +158,10 @@ credit-risk-explainable-ai/
 ├── notebooks/
 │   ├── 01_data_cleaning_and_eda.ipynb
 │   ├── 02_model_training_and_evaluation.ipynb
-│   └── 03_explainability_shap.ipynb
-├── results/               # model comparison, threshold table, hypothesis tests (CSV)
+│   ├── 03_explainability_shap.ipynb
+│   └── 04_model_risk_checks.ipynb
+├── results/               # model comparison, thresholds, tests, calibration, fairness, reason codes (CSV)
+├── tests/                 # unit tests for src/features.py (run by GitHub Actions)
 ├── src/
 │   ├── download_data.py   # downloads the dataset from UCI
 │   └── features.py        # shared cleaning and feature engineering

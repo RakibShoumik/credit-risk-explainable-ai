@@ -1,0 +1,3 @@
+Model,CV ROC AUC,Test ROC AUC
+"XGBoost, notebook 2 settings",0.783,0.776
+"XGBoost, tuned",0.787,0.781

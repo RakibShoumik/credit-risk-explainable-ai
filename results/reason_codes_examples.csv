@@ -1,0 +1,6 @@
+Customer ID,Risk score,Actually defaulted,Reason 1,Reason 2,Reason 3
+10024,0.97,No,Repayment status in September: 3 month(s) late,Late payments in the last 6 months: 3 of 6 months,Longest payment delay: 3 month(s)
+16555,0.97,Yes,Repayment status in September: 3 month(s) late,Late payments in the last 6 months: 6 of 6 months,Longest payment delay: 7 month(s)
+6272,0.97,Yes,Repayment status in September: 2 month(s) late,Late payments in the last 6 months: 6 of 6 months,Longest payment delay: 7 month(s)
+5751,0.97,Yes,Repayment status in September: 2 month(s) late,Late payments in the last 6 months: 6 of 6 months,Longest payment delay: 2 month(s)
+9672,0.96,No,Repayment status in September: 2 month(s) late,Late payments in the last 6 months: 6 of 6 months,Longest payment delay: 7 month(s)

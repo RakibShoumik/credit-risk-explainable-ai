@@ -1,0 +1,19 @@
+# Runs the unit tests on GitHub's computers every time code is pushed.
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Install the packages the tests need
+        run: pip install pandas==3.1.1 numpy==2.3.5 pytest
+      - name: Run the tests
+        run: pytest -v

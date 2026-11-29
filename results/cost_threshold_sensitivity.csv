@@ -1,0 +1,4 @@
+Missed defaulter costs (× a false alarm),Best threshold,Customers flagged,Defaulters caught (recall)
+2,0.31,20%,51%
+5,0.16,46%,76%
+10,0.09,74%,93%

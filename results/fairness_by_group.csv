@@ -1,0 +1,7 @@
+Attribute,Group,Customers,Actual default rate,Share flagged,Recall,False alarm rate
+Sex,Female,3598,0.213,0.29,0.629,0.198
+Sex,Male,2402,0.234,0.328,0.631,0.236
+Age group,21-29,1912,0.223,0.318,0.665,0.218
+Age group,30-39,2198,0.206,0.278,0.603,0.194
+Age group,40-49,1341,0.233,0.312,0.612,0.222
+Age group,50+,549,0.246,0.352,0.652,0.254
